@@ -3,6 +3,9 @@ import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+
 
 public class DogCRUD {
     private final MongoCollection<Document> collection;
@@ -18,12 +21,30 @@ public class DogCRUD {
     }
 
     //Read
-    public void getAllDogs() {
+
+    public ArrayList<Dog> getAllDogsAsList() {
+        ArrayList<Dog> list = new ArrayList<>();
         MongoCursor<Document> cursor = collection.find().iterator();
         while (cursor.hasNext()) {
-            Document dog = cursor.next();
-            System.out.println(dog.toJson());
+            Document doc = cursor.next();
+            Dog dog= new Dog(
+                    doc.getString("name"),
+                    doc.getInteger("age"),
+                    doc.getString("breed"),
+                    doc.getString("gender"),
+                    ((Number) doc.get("weight")).doubleValue(),
+                    doc.getString("size"),
+                    LocalDate.parse(doc.getString("arrivalDate")),
+                    doc.getString("adoptionStatus"),
+                    doc.getString("notes")
+            );
+            dog.setId(doc.getObjectId("_id"));
+            list.add(dog);
         }
+        cursor.close();
+        return list;
+
     }
+
 
 }
