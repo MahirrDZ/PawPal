@@ -16,4 +16,14 @@ public class DogCRUD {
     public void addDog(Dog d) {
         collection.insertOne(d.toDocument());
     }
+
+    //Read
+    public void getAllDogs() {
+        MongoCursor<Document> cursor = collection.find().iterator();
+        while (cursor.hasNext()) {
+            Document dog = cursor.next();
+            System.out.println(dog.toJson());
+        }
+    }
+
 }
