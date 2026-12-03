@@ -1,5 +1,7 @@
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class PawPal {
@@ -11,10 +13,17 @@ public class PawPal {
 
     public PawPal() {
         loadData();
+        upišiPsaButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new AddDog(dogCRUD,PawPal.this);
+
+            }
+        });
     }
 
 
-    private void loadData() {
+    public void loadData() {
 
         ArrayList<Dog> list = dogCRUD.getAllDogsAsList();
         DefaultTableModel model = new DefaultTableModel();
