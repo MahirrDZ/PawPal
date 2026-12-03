@@ -7,17 +7,30 @@ import org.bson.Document;
 public class MongoDBConnection {
     private static final String CONNECTION_STRING =
             System.getenv("MONGO_CONNECTION");
-    private static MongoClient mongoClient;
-    public static MongoDatabase connect() {
+    private static MongoClient mongoClient= null;
+
+    private static String database = "PawPal";
+
+    public static MongoDatabase getDatabase() {
+        if (mongoClient == null) {
+            mongoClient = MongoClients.create(System.getenv("MONGO_CONNECTION"));
+        }
+        return mongoClient.getDatabase(database);
+    }
+
+
+    //Provjera konekcije
+    public static MongoDatabase connectTest() {
         try {
             mongoClient = MongoClients.create(CONNECTION_STRING);
-            MongoDatabase database =
-                    mongoClient.getDatabase("PawPal");
+            MongoDatabase database = mongoClient.getDatabase("PawPal");
+
             // Stvarna provjera komunikacije sa serverom
             database.runCommand(new Document("ping", 1));
             System.out.println("Uspjesno povezivanje na MongoDB!");
             System.out.println("Baza: " + database.getName());
             return database;
+
         } catch (Exception e) {
             System.out.println("Greska prilikom povezivanja!");
             e.printStackTrace();

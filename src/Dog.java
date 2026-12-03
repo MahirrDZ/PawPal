@@ -1,7 +1,9 @@
 import java.time.LocalDate;
+import org.bson.Document;
+import org.bson.types.ObjectId;
 
 public class Dog {
-    private int id;
+    private ObjectId id;
     private String name;
     private int age;
     private String breed;
@@ -12,10 +14,10 @@ public class Dog {
     private String adoptionStatus;
     
     private String notes; //Dodatne napomene
-    
+
     //Konstruktor
-    public Dog(int id, String name, int age, String breed, String gender, double weight, String size, LocalDate arrivalDate, String adoptionStatus, String notes) {
-        this.id = id;
+    public Dog(String name, int age, String breed, String gender, double weight, String size, LocalDate arrivalDate, String adoptionStatus, String notes) {
+
         this.name = name;
         this.age = age;
         this.breed = breed;
@@ -39,9 +41,7 @@ public class Dog {
     public void setBreed(String breed) {
         this.breed = breed;
     }
-    public void setId(int id) {
-        this.id = id;
-    }
+    public void setId(ObjectId id) { this.id = id; }
     public void setGender(String gender) {
         this.gender = gender;
     }
@@ -73,9 +73,6 @@ public class Dog {
     public String getBreed(){
         return breed;
     }
-    public int getId() {
-        return id;
-    }
     public String getGender() {
         return gender;
     }
@@ -85,6 +82,7 @@ public class Dog {
     public String getSize() {
         return size;
     }
+    public ObjectId getId() { return id; }
     public LocalDate getArrivalDate() {
         return arrivalDate;
     }
@@ -95,17 +93,19 @@ public class Dog {
         return notes;
     }
 
-    // Metoda za ispis detalja o psu
-    public void printDetails() {
-        System.out.println("ID: " + id);
-        System.out.println("Name: " + name);
-        System.out.println("Age: " + age + " years old");
-        System.out.println("Breed: " + breed);
-        System.out.println("Gender: " + gender);
-        System.out.println("Weight: " + weight + " kg");
-        System.out.println("Size: " + size);
-        System.out.println("Arrival Date: " + arrivalDate);
-        System.out.println("Adoption Status: " + adoptionStatus);
-        System.out.println("Notes: " + notes);
+    public Document toDocument() {
+        Document document=new Document("name", name)
+                .append("age", age)
+                .append("breed", breed)
+                .append("gender", gender)
+                .append("weight", weight)
+                .append("size", size)
+                .append("arrivalDate", arrivalDate != null ? arrivalDate.toString() : null)
+                .append("adoptionStatus", adoptionStatus)
+                .append("notes", notes);
+        if (id != null) {
+            document.append("_id", id);
+        }
+        return document;
     }
 }
