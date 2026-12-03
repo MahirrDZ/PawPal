@@ -6,13 +6,13 @@ import org.bson.Document;
 
 public class MongoDBConnection {
     private static final String CONNECTION_STRING =
-            "mongodb://localhost:27017";
+            System.getenv("MONGO_CONNECTION");
     private static MongoClient mongoClient;
     public static MongoDatabase connect() {
         try {
             mongoClient = MongoClients.create(CONNECTION_STRING);
             MongoDatabase database =
-                    mongoClient.getDatabase("JavaMongoDB");
+                    mongoClient.getDatabase("PawPal");
             // Stvarna provjera komunikacije sa serverom
             database.runCommand(new Document("ping", 1));
             System.out.println("Uspjesno povezivanje na MongoDB!");

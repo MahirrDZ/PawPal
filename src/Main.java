@@ -4,6 +4,13 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
+        if (MongoDBConnection.connect() != null) {
+            System.out.println("TEST PROSAO!");
+        } else {
+            System.out.println("TEST NIJE PROSAO!");
+        }
+        MongoDBConnection.disconnect();
+
         Scanner upis = new Scanner(System.in); // Scanner for user input
 
         //Kreiranje niza
