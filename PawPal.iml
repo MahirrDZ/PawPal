@@ -10,7 +10,7 @@
     <orderEntry type="module-library" exported="">
       <library>
         <CLASSES>
-          <root url="jar://$MODULE_DIR$/lib/mongodb-driver-sync-4.11.3.jar!/" />
+          <root url="jar://$MODULE_DIR$/lib/bson-4.11.3.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />
@@ -28,7 +28,7 @@
     <orderEntry type="module-library" exported="">
       <library>
         <CLASSES>
-          <root url="jar://$MODULE_DIR$/lib/bson-4.11.3.jar!/" />
+          <root url="jar://$MODULE_DIR$/lib/mongodb-driver-sync-4.11.3.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />

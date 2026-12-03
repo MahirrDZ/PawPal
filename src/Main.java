@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.Scanner;
 
 public class Main {
@@ -26,6 +27,7 @@ public class Main {
             switch (choice) {
                 case 1:
                     if (dogCount < shelter.length) {
+
                         System.out.print("Enter dog's name: ");
                         String name = upis.nextLine();
                         System.out.print("Enter dog's age: ");
@@ -33,12 +35,28 @@ public class Main {
                         upis.nextLine();
                         System.out.print("Enter dog's breed: ");
                         String breed = upis.nextLine();
+                        System.out.print("Enter dog's gender: ");
+                        String gender = upis.nextLine();
+                        System.out.print("Enter dog's weight (in kg): ");
+                        double weight = upis.nextDouble();
+                        upis.nextLine();
+                        System.out.print("Enter dog's size (small, medium, large): ");
+                        String size = upis.nextLine();
+                        System.out.print("Enter dog's arrival date (yyyy-MM-dd):");
+                        String dateString = upis.nextLine();
+                        LocalDate arrivalDate = LocalDate.parse(dateString);
+                        System.out.print("Enter dog's adoption status (available, adopted, pending): ");
+                        String adoptionStatus = upis.nextLine();
+                        System.out.print("Enter any additional notes about the dog: ");
+                        String notes = upis.nextLine();
+                    
+                        shelter[dogCount] = new Dog(dogCount + 1,name, age, breed, gender, weight,
+                                size, arrivalDate, adoptionStatus, notes);
 
-                        shelter[dogCount] = new Dog(name, age, breed);
                         dogCount++;
-
+                    
                         System.out.println("Dog added successfully!\n");
-
+                    
                     } else {
                         System.out.println("The shelter is full! Cannot add more dogs.\n");
                     }
