@@ -2,8 +2,11 @@ import org.bson.types.ObjectId;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
 public class PawPal {
@@ -13,6 +16,17 @@ public class PawPal {
     private JButton AddDogButton;
     private JButton UpdateDogButton;
     private JLabel NumberOfDogsLabel;
+    private JButton udomiPsaButton;
+    private JLabel NameLabel;
+    private JLabel AgeLabel;
+    private JLabel BreedLabel;
+    private JLabel GenderLabel;
+    private JLabel WeightLabel;
+    private JLabel SizeLabel;
+    private JLabel NotesLabel;
+    private JLabel StatusLabel;
+    private JLabel ArrivalDateLabel;
+    private JPanel ExtraDetailsPanel;
     DogCRUD dogCRUD = new DogCRUD(); //Pravljenje DogCRUD objekta
 
     //Konstruktor
@@ -26,7 +40,7 @@ public class PawPal {
             @Override
             public void actionPerformed(ActionEvent e) {
                 //Null se koristi zbog provjere id!=null u addDog metodi
-                new AddDog(dogCRUD,PawPal.this,null);
+                new AddDog(dogCRUD, PawPal.this, null);
             }
         });
 
@@ -56,10 +70,10 @@ public class PawPal {
                 if (answer == JOptionPane.YES_OPTION) {
                     if (dogCRUD.deleteDogById(id)) {
                         loadData();
-                    }else{
+                    } else {
                         JOptionPane.showMessageDialog(null, "Brisanje nije uspjelo!");
                     }
-                }else{
+                } else {
                     JOptionPane.showMessageDialog(null, "Otkazano brisanje");
                 }
             }
@@ -83,6 +97,17 @@ public class PawPal {
 
             }
         });
+        Kartoteka.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                super.mouseClicked(e);
+                int red = Kartoteka.getSelectedRow();
+                if (red == -1) return;
+                ObjectId id = (ObjectId) Kartoteka.getValueAt(red, 0);
+                Dog d = dogCRUD.getDogById(id);
+                if (d != null) prikaziDetalje(d);
+            }
+        });
     }
 
 
@@ -92,7 +117,7 @@ public class PawPal {
         ArrayList<Dog> list = dogCRUD.getAllDogsAsList();
 
         //Kreiranje modela za tablicu
-        DefaultTableModel model = new DefaultTableModel(){
+        DefaultTableModel model = new DefaultTableModel() {
             @Override
             //Isključivanje editovanja
             public boolean isCellEditable(int row, int column) {
@@ -122,11 +147,33 @@ public class PawPal {
                     d.getSize(),
                     d.getAdoptionStatus()
             });
-            if(d.getAdoptionStatus().equals("Dostupan")){
+            if (d.getAdoptionStatus().equals("Dostupan")) {
                 dogCount++;
             }
         }
-        NumberOfDogsLabel.setText("Broj pasa u skloništu: " + dogCount);
+        NumberOfDogsLabel.setText("Broj pasa u skloništu: " + list.size() + " | Dostupnih " + dogCount);
     }
 
+    public void prikaziDetalje(Dog dog) {
+        ExtraDetailsPanel.setVisible(true);
+        NameLabel.setText("Ime: " + dog.getName());
+        AgeLabel.setText("Dob: " + dog.getAge() + " god.");
+        BreedLabel.setText("Pasmina: " + dog.getBreed());
+        GenderLabel.setText("Spol: " + dog.getGender());
+        WeightLabel.setText("Težina: " + dog.getWeight() + " kg");
+        SizeLabel.setText("Veličina: " + dog.getSize());
+        ArrivalDateLabel.setText("Datum dolaska: " + dog.getArrivalDate());
+        NotesLabel.setText("Bilješke: " + dog.getNotes());
+
+        String status = dog.getAdoptionStatus();
+
+        StatusLabel.setText("Stanje: " + status);
+
+        if (status.equals("Dostupan")) {
+            StatusLabel.setForeground(new Color(22, 163, 74));
+        } else {
+            StatusLabel.setForeground(new Color(217, 119, 6));
+        }
+
+    }
 }
