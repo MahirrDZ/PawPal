@@ -1,7 +1,9 @@
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Filters;
 import org.bson.Document;
+import org.bson.types.ObjectId;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -44,6 +46,13 @@ public class DogCRUD {
         cursor.close();
         return list;
 
+    }
+
+    //Delete
+    public boolean deleteDogById(String id) {
+        ObjectId objectId=new ObjectId(id);
+        return collection.deleteOne(Filters.eq("_id", objectId))
+                .getDeletedCount() > 0;
     }
 
 
