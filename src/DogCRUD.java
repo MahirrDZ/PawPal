@@ -17,37 +17,49 @@ public class DogCRUD {
         collection = db.getCollection("Psi");
     }
 
+    //Pretvaranje iz dokumenta u Dog
+    private Dog toDog(Document doc) {
+        Dog dog = new Dog(
+                doc.getString("name"),
+                doc.getInteger("age"),
+                doc.getString("breed"),
+                doc.getString("gender"),
+                ((Number) doc.get("weight")).doubleValue(),
+                doc.getString("size"),
+                LocalDate.parse(doc.getString("arrivalDate")),
+                doc.getString("adoptionStatus"),
+                doc.getString("notes")
+        );
+        dog.setId(doc.getObjectId("_id"));
+        return dog;
+    }
+
     //Create
     public void addDog(Dog d) {
         collection.insertOne(d.toDocument());
     }
 
+    public void updateDog(ObjectId id,Dog d) {
+        collection.replaceOne(Filters.eq("_id",id), d.toDocument());
+    }
     //Read
 
     public ArrayList<Dog> getAllDogsAsList() {
         ArrayList<Dog> list = new ArrayList<>();
         MongoCursor<Document> cursor = collection.find().iterator();
         while (cursor.hasNext()) {
-            Document doc = cursor.next();
-            Dog dog= new Dog(
-                    doc.getString("name"),
-                    doc.getInteger("age"),
-                    doc.getString("breed"),
-                    doc.getString("gender"),
-                    ((Number) doc.get("weight")).doubleValue(),
-                    doc.getString("size"),
-                    LocalDate.parse(doc.getString("arrivalDate")),
-                    doc.getString("adoptionStatus"),
-                    doc.getString("notes")
-            );
-            dog.setId(doc.getObjectId("_id"));
-            list.add(dog);
+            list.add(toDog(cursor.next()));
         }
         cursor.close();
         return list;
-
     }
 
+
+    public Dog getDogById(ObjectId id) {
+        Document doc = collection.find(Filters.eq("_id", id)).first();
+        if (doc == null) return null;
+        return toDog(doc);
+    }
     //Delete
     public boolean deleteDogById(String id) {
         ObjectId objectId=new ObjectId(id);

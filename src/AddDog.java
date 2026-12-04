@@ -1,3 +1,5 @@
+import org.bson.types.ObjectId;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -18,10 +20,12 @@ public class AddDog extends JFrame {
     private JTextField NotesField;
     private DogCRUD dogCRUD;
     private PawPal pawPal;
-
-    public AddDog(DogCRUD dogCRUD,PawPal pawPal) {
+    private ObjectId id;
+    public AddDog(DogCRUD dogCRUD, PawPal pawPal, ObjectId id) {
         this.pawPal=pawPal;
         this.dogCRUD = dogCRUD;
+        this.id=id;
+
         GenderCombo.addItem("Muško");
         GenderCombo.addItem("Žensko");
         SizeCombo.addItem("Mali");
@@ -29,8 +33,23 @@ public class AddDog extends JFrame {
         SizeCombo.addItem("Veliki");
         StatusCombo.addItem("Dostupan");
         StatusCombo.addItem("Nije dostupan");
+        if(id!=null){
+            Dog dog=dogCRUD.getDogById(id);
+            setTitle("Uredi psa");
+            dodajPsaButton.setText("Uredi");
 
-        setTitle("Upiši psa");
+            nameField.setText(dog.getName());
+            AgeField.setText(String.valueOf(dog.getAge()));
+            BreedField.setText(dog.getBreed());
+            WeightField.setText(String.valueOf(dog.getWeight()));
+            ArrivalDateField.setText(String.valueOf(dog.getArrivalDate()));
+            NotesField.setText(dog.getNotes());
+            GenderCombo.setSelectedItem(dog.getGender());
+            SizeCombo.setSelectedItem(dog.getSize());
+            StatusCombo.setSelectedItem(dog.getAdoptionStatus());
+        }else {
+            setTitle("Upiši psa");
+        }
         setContentPane(mainPanel);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         pack();
@@ -101,7 +120,11 @@ public class AddDog extends JFrame {
 
         Dog dog = new Dog(name,age,breed,gender,weight,
         size,date,adoptionStatus,notes);
-        dogCRUD.addDog(dog);
+        if(id!=null){
+            dogCRUD.updateDog(id,dog);
+        }else {
+            dogCRUD.addDog(dog);
+        }
         dispose();
     }
 }

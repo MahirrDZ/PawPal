@@ -1,3 +1,5 @@
+import org.bson.types.ObjectId;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
@@ -7,20 +9,21 @@ import java.util.ArrayList;
 public class PawPal {
     JPanel MainPanel;
     private JTable Kartoteka;
-    private JButton obrisiPsaButton;
-    private JButton upišiPsaButton;
+    private JButton DeleteDogButton;
+    private JButton AddDogButton;
+    private JButton UpdateDogButton;
     DogCRUD dogCRUD = new DogCRUD();
 
     public PawPal() {
         loadData();
-        upišiPsaButton.addActionListener(new ActionListener() {
+        AddDogButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new AddDog(dogCRUD,PawPal.this);
+                new AddDog(dogCRUD,PawPal.this,null);
 
             }
         });
-        obrisiPsaButton.addActionListener(new ActionListener() {
+        DeleteDogButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String id = "";
@@ -47,6 +50,20 @@ public class PawPal {
                 }else{
                     JOptionPane.showMessageDialog(null, "Otkazano brisanje");
                 }
+
+            }
+        });
+        UpdateDogButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int red = Kartoteka.getSelectedRow();
+                if (red == -1) {
+                    JOptionPane.showMessageDialog(null, "Odaberite psa iz tabele!");
+                    return;
+                }
+
+                ObjectId id = (ObjectId) Kartoteka.getValueAt(red, 0);
+                new AddDog(dogCRUD, PawPal.this, id);
 
             }
         });
