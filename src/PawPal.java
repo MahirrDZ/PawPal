@@ -12,6 +12,7 @@ public class PawPal {
     private JButton DeleteDogButton;
     private JButton AddDogButton;
     private JButton UpdateDogButton;
+    private JLabel NumberOfDogsLabel;
     DogCRUD dogCRUD = new DogCRUD(); //Pravljenje DogCRUD objekta
 
     //Konstruktor
@@ -109,7 +110,8 @@ public class PawPal {
         model.addColumn("Status");
         Kartoteka.setModel(model);
 
-        //Dodavanje podataka u tabelu
+        //Dodavanje podataka u tabelu + broj dostupnih pasa
+        int dogCount = 0;
         for (Dog d : list) {
             model.addRow(new Object[]{
                     d.getId(),
@@ -120,8 +122,11 @@ public class PawPal {
                     d.getSize(),
                     d.getAdoptionStatus()
             });
+            if(d.getAdoptionStatus().equals("Dostupan")){
+                dogCount++;
+            }
         }
-
+        NumberOfDogsLabel.setText("Broj pasa u skloništu: " + dogCount);
     }
 
 }

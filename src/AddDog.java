@@ -37,7 +37,7 @@ public class AddDog extends JFrame {
         SizeCombo.addItem("Srednji");
         SizeCombo.addItem("Veliki");
         StatusCombo.addItem("Dostupan");
-        StatusCombo.addItem("Nije dostupan");
+        StatusCombo.addItem("Udomljen");
 
         //Logika za odlučivanje dali je window za edit ili add
         if(id!=null){
