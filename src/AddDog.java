@@ -7,28 +7,28 @@ public class AddDog extends JFrame {
     private JTextField nameField;
     private JButton dodajPsaButton;
     private JButton otkažiDodavanjeButton;
-    private JTextField DobField;
+    private JTextField AgeField;
     private JComboBox StatusCombo;
-    private JComboBox SpolCombo;
-    private JComboBox VelicinaCombo;
+    private JComboBox GenderCombo;
+    private JComboBox SizeCombo;
     private JPanel mainPanel;
-    private JTextField PasminaField;
-    private JTextField TezinaField;
-    private JTextField DatumDolaskaField;
-    private JTextField NapomeneField;
+    private JTextField BreedField;
+    private JTextField WeightField;
+    private JTextField ArrivalDateField;
+    private JTextField NotesField;
     private DogCRUD dogCRUD;
     private PawPal pawPal;
 
     public AddDog(DogCRUD dogCRUD,PawPal pawPal) {
         this.pawPal=pawPal;
         this.dogCRUD = dogCRUD;
-        SpolCombo.addItem("Male");
-        SpolCombo.addItem("Female");
-        VelicinaCombo.addItem("Small");
-        VelicinaCombo.addItem("Medium");
-        VelicinaCombo.addItem("Large");
-        StatusCombo.addItem("Available");
-        StatusCombo.addItem("Not Available");
+        GenderCombo.addItem("Muško");
+        GenderCombo.addItem("Žensko");
+        SizeCombo.addItem("Mali");
+        SizeCombo.addItem("Srednji");
+        SizeCombo.addItem("Veliki");
+        StatusCombo.addItem("Dostupan");
+        StatusCombo.addItem("Nije dostupan");
 
         setTitle("Upiši psa");
         setContentPane(mainPanel);
@@ -57,7 +57,7 @@ public class AddDog extends JFrame {
     public void dodaj() {
 
         String name = nameField.getText();
-        String breed = PasminaField.getText();
+        String breed = BreedField.getText();
 
         if (name.isEmpty() || breed.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Popuni sva polja.");
@@ -65,31 +65,39 @@ public class AddDog extends JFrame {
         }
         int age = 0;
         try {
-            age = Integer.parseInt(DobField.getText());
+            age = Integer.parseInt(AgeField.getText());
+            if (age < 0) {
+                JOptionPane.showMessageDialog(null, "Godine ne mogu biti negativne!");
+                return;
+            }
         }catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "Unesite validan broj godina!");
             return;
         }
         double weight = 0;
         try {
-            weight = Double.parseDouble(TezinaField.getText());
+            weight = Double.parseDouble(WeightField.getText());
+            if (weight < 0) {
+                JOptionPane.showMessageDialog(null, "Tezine ne mogu biti negativne!");
+                return;
+            }
         }catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "Unesite validnu tezinu!");
             return;
         }
         LocalDate date= null;
         try {
-            String arrivalDate = DatumDolaskaField.getText();
+            String arrivalDate = ArrivalDateField.getText();
             date = LocalDate.parse(arrivalDate);
         }catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Unesite validan datum dolaska!");
             return;
         }
 
-        String gender = (String) SpolCombo.getSelectedItem();
-        String size = (String) VelicinaCombo.getSelectedItem();
+        String gender= (String) GenderCombo.getSelectedItem();
+        String size = (String) SizeCombo.getSelectedItem();
         String adoptionStatus = (String) StatusCombo.getSelectedItem();
-        String notes = NapomeneField.getText();
+        String notes = NotesField.getText();
 
         Dog dog = new Dog(name,age,breed,gender,weight,
         size,date,adoptionStatus,notes);
