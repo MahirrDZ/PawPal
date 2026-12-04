@@ -18,14 +18,19 @@ public class AddDog extends JFrame {
     private JTextField WeightField;
     private JTextField ArrivalDateField;
     private JTextField NotesField;
-    private DogCRUD dogCRUD;
-    private PawPal pawPal;
-    private ObjectId id;
+
+    private DogCRUD dogCRUD; //Dodatna varijabla za DogCRUD
+    private PawPal pawPal; //Dodatna varijabla za PawPal
+    private ObjectId id; //Dodatna varijabla za ObjectId
+
+    //Konstruktor
     public AddDog(DogCRUD dogCRUD, PawPal pawPal, ObjectId id) {
+
         this.pawPal=pawPal;
         this.dogCRUD = dogCRUD;
         this.id=id;
 
+        //Dodavanje stavki u comboboxe
         GenderCombo.addItem("Muško");
         GenderCombo.addItem("Žensko");
         SizeCombo.addItem("Mali");
@@ -33,6 +38,8 @@ public class AddDog extends JFrame {
         SizeCombo.addItem("Veliki");
         StatusCombo.addItem("Dostupan");
         StatusCombo.addItem("Nije dostupan");
+
+        //Logika za odlučivanje dali je window za edit ili add
         if(id!=null){
             Dog dog=dogCRUD.getDogById(id);
             setTitle("Uredi psa");
@@ -50,10 +57,15 @@ public class AddDog extends JFrame {
         }else {
             setTitle("Upiši psa");
         }
+
+        //Postavke windowa
         setContentPane(mainPanel);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         pack();
         setVisible(true);
+
+
+        //Listeneri
 
         dodajPsaButton.addActionListener(new ActionListener() {
             @Override
@@ -71,18 +83,23 @@ public class AddDog extends JFrame {
         });
     }
 
-
-
+    //Metoda za dodavanje/edit psa
     public void dodaj() {
-
+        int age = 0;
+        LocalDate date= null;
+        double weight = 0;
         String name = nameField.getText();
         String breed = BreedField.getText();
 
+        //Provjere
+
+        //Provjera #1
         if (name.isEmpty() || breed.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Popuni sva polja.");
             return;
         }
-        int age = 0;
+
+        //Provjera #2
         try {
             age = Integer.parseInt(AgeField.getText());
             if (age < 0) {
@@ -93,7 +110,8 @@ public class AddDog extends JFrame {
             JOptionPane.showMessageDialog(null, "Unesite validan broj godina!");
             return;
         }
-        double weight = 0;
+
+        //Provjera #3
         try {
             weight = Double.parseDouble(WeightField.getText());
             if (weight < 0) {
@@ -104,7 +122,8 @@ public class AddDog extends JFrame {
             JOptionPane.showMessageDialog(null, "Unesite validnu tezinu!");
             return;
         }
-        LocalDate date= null;
+
+        //Provjera #4
         try {
             String arrivalDate = ArrivalDateField.getText();
             date = LocalDate.parse(arrivalDate);
@@ -113,18 +132,24 @@ public class AddDog extends JFrame {
             return;
         }
 
+        //Dodjeljivanje vrijednosti iz combobox-ova
         String gender= (String) GenderCombo.getSelectedItem();
         String size = (String) SizeCombo.getSelectedItem();
         String adoptionStatus = (String) StatusCombo.getSelectedItem();
         String notes = NotesField.getText();
 
+        //Kreiranje Dog objekta
         Dog dog = new Dog(name,age,breed,gender,weight,
         size,date,adoptionStatus,notes);
+
+        //Odlučivanje da li je dodavanje ili edit
         if(id!=null){
             dogCRUD.updateDog(id,dog);
         }else {
             dogCRUD.addDog(dog);
         }
+
+        //Zatvaranje windowa
         dispose();
     }
 }

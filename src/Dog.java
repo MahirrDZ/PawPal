@@ -12,7 +12,6 @@ public class Dog {
     private String size;
     private LocalDate arrivalDate;
     private String adoptionStatus;
-    
     private String notes; //Dodatne napomene
 
     //Konstruktor
@@ -31,7 +30,6 @@ public class Dog {
     }
 
     //Setteri
-
     public void setName(String name){
         this.name = name;
     }
@@ -60,10 +58,8 @@ public class Dog {
     public void setNotes(String notes) {
         this.notes = notes;
     }
-    
 
     //Getteri
-
     public String getName(){
         return name;
     }
@@ -93,6 +89,7 @@ public class Dog {
         return notes;
     }
 
+    //Metoda za konverziju u Document
     public Document toDocument() {
         Document document=new Document("name", name)
                 .append("age", age)
