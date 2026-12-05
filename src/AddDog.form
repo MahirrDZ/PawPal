@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="AddDog">
-  <grid id="27dc6" binding="mainPanel" layout-manager="GridLayoutManager" row-count="19" column-count="2" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+  <grid id="27dc6" binding="mainPanel" layout-manager="GridLayoutManager" row-count="17" column-count="2" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
     <margin top="0" left="20" bottom="0" right="20"/>
     <constraints>
-      <xy x="364" y="1" width="1125" height="556"/>
+      <xy x="364" y="1" width="1125" height="497"/>
     </constraints>
     <properties>
       <preferredSize width="950" height="600"/>
@@ -32,7 +32,7 @@
       </component>
       <component id="fd7a" class="javax.swing.JButton" binding="CancelButton">
         <constraints>
-          <grid row="18" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false">
+          <grid row="16" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false">
             <preferred-size width="150" height="35"/>
           </grid>
         </constraints>
@@ -81,22 +81,6 @@
           <text value=""/>
         </properties>
       </component>
-      <component id="2bfad" class="javax.swing.JLabel">
-        <constraints>
-          <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="1" use-parent-layout="false"/>
-        </constraints>
-        <properties>
-          <text value="                                Spol:                                    "/>
-        </properties>
-      </component>
-      <component id="d510a" class="javax.swing.JComboBox" binding="GenderCombo">
-        <constraints>
-          <grid row="5" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="0" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="100" height="34"/>
-          </grid>
-        </constraints>
-        <properties/>
-      </component>
       <component id="e598a" class="javax.swing.JLabel">
         <constraints>
           <grid row="8" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
@@ -119,7 +103,7 @@
       </component>
       <component id="46c04" class="javax.swing.JLabel">
         <constraints>
-          <grid row="12" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
+          <grid row="10" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
             <preferred-size width="625" height="20"/>
           </grid>
         </constraints>
@@ -128,31 +112,9 @@
           <text value="Dodatne informacije"/>
         </properties>
       </component>
-      <component id="6f09c" class="javax.swing.JLabel">
-        <constraints>
-          <grid row="14" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="625" height="15"/>
-          </grid>
-        </constraints>
-        <properties>
-          <font size="12"/>
-          <text value="Napomene:"/>
-        </properties>
-      </component>
-      <component id="bb432" class="javax.swing.JTextField" binding="NotesField">
-        <constraints>
-          <grid row="15" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="625" height="34"/>
-          </grid>
-        </constraints>
-        <properties>
-          <focusCycleRoot value="true"/>
-          <text value=""/>
-        </properties>
-      </component>
       <component id="d8234" class="javax.swing.JButton" binding="AddDogButton">
         <constraints>
-          <grid row="18" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="4" fill="0" indent="0" use-parent-layout="false">
+          <grid row="16" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="4" fill="0" indent="0" use-parent-layout="false">
             <preferred-size width="150" height="35"/>
           </grid>
         </constraints>
@@ -175,43 +137,39 @@
           <verticalTextPosition value="0"/>
         </properties>
       </component>
-      <component id="e8dc5" class="javax.swing.JLabel">
-        <constraints>
-          <grid row="10" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="625" height="17"/>
-          </grid>
-        </constraints>
-        <properties>
-          <text value="Pasmina:"/>
-        </properties>
-      </component>
-      <component id="1dc3f" class="javax.swing.JTextField" binding="BreedField">
-        <constraints>
-          <grid row="11" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="625" height="34"/>
-          </grid>
-        </constraints>
-        <properties>
-          <text value=""/>
-        </properties>
-      </component>
       <vspacer id="d3b7b">
         <constraints>
-          <grid row="16" column="0" row-span="1" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
+          <grid row="14" column="0" row-span="1" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
             <preferred-size width="625" height="14"/>
           </grid>
         </constraints>
       </vspacer>
       <vspacer id="3ed8">
         <constraints>
-          <grid row="17" column="0" row-span="1" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
+          <grid row="15" column="0" row-span="1" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
             <preferred-size width="625" height="14"/>
           </grid>
         </constraints>
       </vspacer>
+      <component id="2bfad" class="javax.swing.JLabel">
+        <constraints>
+          <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="1" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="                                Spol:                                    "/>
+        </properties>
+      </component>
+      <component id="d510a" class="javax.swing.JComboBox" binding="GenderCombo">
+        <constraints>
+          <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="0" fill="0" indent="0" use-parent-layout="false">
+            <preferred-size width="100" height="34"/>
+          </grid>
+        </constraints>
+        <properties/>
+      </component>
       <component id="44e45" class="javax.swing.JLabel">
         <constraints>
-          <grid row="6" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="1" use-parent-layout="false"/>
+          <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="1" use-parent-layout="false"/>
         </constraints>
         <properties>
           <labelFor value="ac84d"/>
@@ -220,7 +178,7 @@
       </component>
       <component id="ac84d" class="javax.swing.JComboBox" binding="StatusCombo">
         <constraints>
-          <grid row="7" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="0" fill="0" indent="0" use-parent-layout="false">
+          <grid row="5" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="0" fill="0" indent="0" use-parent-layout="false">
             <preferred-size width="-1" height="34"/>
           </grid>
         </constraints>
@@ -228,7 +186,7 @@
       </component>
       <component id="3924b" class="javax.swing.JLabel">
         <constraints>
-          <grid row="8" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="1" use-parent-layout="false"/>
+          <grid row="6" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="1" use-parent-layout="false"/>
         </constraints>
         <properties>
           <text value="Veličina:"/>
@@ -236,12 +194,61 @@
       </component>
       <component id="f74e1" class="javax.swing.JComboBox" binding="SizeCombo">
         <constraints>
-          <grid row="9" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="0" fill="0" indent="0" use-parent-layout="false">
+          <grid row="7" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="0" fill="0" indent="0" use-parent-layout="false">
             <preferred-size width="-1" height="34"/>
           </grid>
         </constraints>
         <properties/>
       </component>
+      <component id="9d4bc" class="javax.swing.JLabel">
+        <constraints>
+          <grid row="8" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="Pasmina"/>
+        </properties>
+      </component>
+      <component id="6def6" class="javax.swing.JComboBox" binding="BreedComboBox">
+        <constraints>
+          <grid row="9" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties/>
+      </component>
+      <component id="6f09c" class="javax.swing.JLabel">
+        <constraints>
+          <grid row="12" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
+            <preferred-size width="625" height="15"/>
+          </grid>
+        </constraints>
+        <properties>
+          <font size="14"/>
+          <text value="Napomene:"/>
+        </properties>
+      </component>
+      <component id="bb432" class="javax.swing.JTextField" binding="NotesField">
+        <constraints>
+          <grid row="13" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="0" indent="0" use-parent-layout="false">
+            <preferred-size width="625" height="34"/>
+          </grid>
+        </constraints>
+        <properties>
+          <focusCycleRoot value="true"/>
+          <text value=""/>
+        </properties>
+      </component>
+      <component id="e61a8" class="javax.swing.JLabel" binding="Picture">
+        <constraints>
+          <grid row="14" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value=""/>
+        </properties>
+      </component>
+      <vspacer id="7d07d">
+        <constraints>
+          <grid row="11" column="0" row-span="1" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false"/>
+        </constraints>
+      </vspacer>
     </children>
   </grid>
 </form>

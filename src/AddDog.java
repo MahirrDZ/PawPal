@@ -14,10 +14,11 @@ public class AddDog extends JFrame {
     private JComboBox<String> GenderCombo;
     private JComboBox<String>  SizeCombo;
     private JPanel mainPanel;
-    private JTextField BreedField;
     private JTextField WeightField;
     private JTextField ArrivalDateField;
     private JTextField NotesField;
+    private JComboBox BreedComboBox;
+    private JLabel Picture;
 
     private DogCRUD dogCRUD; //Dodatna varijabla za DogCRUD
     private PawPal pawPal; //Dodatna varijabla za PawPal
@@ -39,6 +40,24 @@ public class AddDog extends JFrame {
         StatusCombo.addItem("Dostupan");
         StatusCombo.addItem("Na liječenju");
 
+        String[] Breeds = {
+                "Mješanac",
+                "Njemački ovčar",
+                "Labrador retriver",
+                "Zlatni retriver",
+                "Beagle",
+                "Haski",
+                "Maltezer",
+                "Jazavčar",
+                "Francuski buldog"
+        };
+
+        for (String breed : Breeds) {
+            BreedComboBox.addItem(breed);
+        }
+
+
+
         //Logika za odlučivanje dali je window za edit ili add
         if(id!=null){
             Dog dog=dogCRUD.getDogById(id);
@@ -49,7 +68,7 @@ public class AddDog extends JFrame {
 
             nameField.setText(dog.getName());
             AgeField.setText(String.valueOf(dog.getAge()));
-            BreedField.setText(dog.getBreed());
+            BreedComboBox.setSelectedItem(dog.getBreed());
             WeightField.setText(String.valueOf(dog.getWeight()));
             ArrivalDateField.setText(String.valueOf(dog.getArrivalDate()));
             NotesField.setText(dog.getNotes());
@@ -91,7 +110,7 @@ public class AddDog extends JFrame {
         LocalDate date= null;
         double weight = 0;
         String name = nameField.getText();
-        String breed = BreedField.getText();
+        String breed = BreedComboBox.getSelectedItem().toString();
 
         //Provjere
 
