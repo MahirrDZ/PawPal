@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.*;
+import java.io.FileWriter;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class PawPal {
@@ -24,6 +26,7 @@ public class PawPal {
     private JLabel StatusLabel;
     private JLabel ArrivalDateLabel;
     private JPanel ExtraDetailsPanel;
+    private JButton exportButton;
     DogCRUD dogCRUD = new DogCRUD(); //Pravljenje DogCRUD objekta
 
     //Konstruktor
@@ -103,7 +106,7 @@ public class PawPal {
                 if (red == -1) return;
                 ObjectId id = (ObjectId) Kartoteka.getValueAt(red, 0);
                 Dog d = dogCRUD.getDogById(id);
-                if (d != null) prikaziDetalje(d);
+                if (d != null) ShowDetails(d);
             }
         });
         udomiPsaButton.addActionListener(new ActionListener() {
@@ -125,6 +128,12 @@ public class PawPal {
                 //Ucitavanje podataka iz baze u tabelu
                 ExtraDetailsPanel.setVisible(false);
                 loadData();
+            }
+        });
+        exportButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                toTXTFile( dogCRUD.getAllDogsAsList());
             }
         });
     }
@@ -173,7 +182,7 @@ public class PawPal {
         NumberOfDogsLabel.setText("Broj pasa u skloništu: " + list.size() + " | Dostupnih " + dogCount);
     }
 
-    public void prikaziDetalje(Dog dog) {
+    public void ShowDetails(Dog dog) {
         ExtraDetailsPanel.setVisible(true);
         NameLabel.setText("Ime: " + dog.getName());
         AgeLabel.setText("Dob: " + dog.getAge() + " god.");
@@ -195,4 +204,58 @@ public class PawPal {
         }
 
     }
+
+    public void toTXTFile(ArrayList<Dog> list) {
+        FileWriter writer = null;
+        try {
+            writer = new FileWriter("dogs.txt");
+
+            int Adopted=0;
+            int UnderTreatment=0;
+            int SmallDogs=0;
+            int MediumDogs=0;
+            int LargeDogs=0;
+
+            for (Dog d1 : list) {
+
+                switch (d1.getAdoptionStatus()) {
+                    case "Udomljen":
+                        Adopted++;
+                        break;
+                    case "Na liječenju":
+                        UnderTreatment++;
+                        break;
+                }
+
+                switch (d1.getSize()) {
+                    case "Mali":
+                        SmallDogs++;
+                        break;
+                    case "Srednji":
+                        MediumDogs++;
+                        break;
+                    case "Veliki":
+                        LargeDogs++;
+                        break;
+                }
+            }
+
+            int InShelter = list.size() - Adopted - UnderTreatment;
+
+            writer.write("Ukupno pasa: " + list.size() + "\n");
+            writer.write("U sklonistu "+InShelter+"\n");
+            writer.write("Udomljenih pasa: " + Adopted + "\n");
+            writer.write("Na liječenju pasa: " + UnderTreatment + "\n");
+            writer.write("\nPo veličini\n");
+            writer.write("Malih pasa: " + SmallDogs + "\n");
+            writer.write("Srednjih pasa: " + MediumDogs + "\n");
+            writer.write("Velikih pasa: " + LargeDogs + "\n");
+            writer.write("\nExportovano: "+ LocalDateTime.now()+"\n");
+            writer.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 }

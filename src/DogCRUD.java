@@ -4,7 +4,10 @@ import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+
+import java.io.FileWriter;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class DogCRUD {
@@ -35,7 +38,13 @@ public class DogCRUD {
 
     //Create
     public void addDog(Dog d) {
+        //Dodavanje id-a dog-a
+        ObjectId newId = new ObjectId();
+        d.setId(newId);
+
         collection.insertOne(d.toDocument());
+        String message="Dodan pas sa id-em"+d.getId()+" Ime: "+d.getName()+" ";
+        addLog("add",message);
     }
 
     //Read
@@ -58,13 +67,38 @@ public class DogCRUD {
     //Update
     public void updateDog(ObjectId id,Dog d) {
         collection.replaceOne(Filters.eq("_id",id), d.toDocument());
+        String message="Uredjen pas sa id-em"+id+" ";
+        addLog("edit",message);
     }
 
     //Delete
     public boolean deleteDogById(String id) {
         ObjectId objectId=new ObjectId(id);
+        String message="Obrisan pas sa id-em"+id+" ";
+        addLog("delete",message);
         return collection.deleteOne(Filters.eq("_id", objectId))
                 .getDeletedCount() > 0;
+
     }
+
+
+    //Logovi
+
+    public void addLog(String action, String message){
+
+        try{FileWriter fw=new FileWriter("log.txt", true);
+            if(action.equals("add")){
+                fw.write(message+" Vrijeme:"+ LocalDateTime.now()+"\n");
+            }else if(action.equals("delete")){
+                fw.write(message+" Vrijeme:"+LocalDateTime.now()+"\n");
+            }else if(action.equals("edit")){
+                fw.write(message+" Vrijeme:"+LocalDateTime.now()+"\n");
+            }
+            fw.close();
+        }catch (Exception e){
+            System.out.println("Greska prilikom pisanja u log!");
+        }
+    }
+
 
 }
