@@ -7,12 +7,12 @@ import java.time.LocalDate;
 
 public class AddDog extends JFrame {
     private JTextField nameField;
-    private JButton dodajPsaButton;
-    private JButton otkažiDodavanjeButton;
+    private JButton AddDogButton;
+    private JButton CancelButton;
     private JTextField AgeField;
-    private JComboBox StatusCombo;
-    private JComboBox GenderCombo;
-    private JComboBox SizeCombo;
+    private JComboBox<String>  StatusCombo;
+    private JComboBox<String> GenderCombo;
+    private JComboBox<String>  SizeCombo;
     private JPanel mainPanel;
     private JTextField BreedField;
     private JTextField WeightField;
@@ -37,14 +37,15 @@ public class AddDog extends JFrame {
         SizeCombo.addItem("Srednji");
         SizeCombo.addItem("Veliki");
         StatusCombo.addItem("Dostupan");
-        StatusCombo.addItem("Udomljen");
         StatusCombo.addItem("Na liječenju");
 
         //Logika za odlučivanje dali je window za edit ili add
         if(id!=null){
             Dog dog=dogCRUD.getDogById(id);
             setTitle("Uredi psa");
-            dodajPsaButton.setText("Uredi");
+            AddDogButton.setText("Uredi");
+
+            StatusCombo.addItem("Udomljen");
 
             nameField.setText(dog.getName());
             AgeField.setText(String.valueOf(dog.getAge()));
@@ -68,7 +69,7 @@ public class AddDog extends JFrame {
 
         //Listeneri
 
-        dodajPsaButton.addActionListener(new ActionListener() {
+        AddDogButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 dodaj();
@@ -76,7 +77,7 @@ public class AddDog extends JFrame {
             }
         });
 
-        otkažiDodavanjeButton.addActionListener(new ActionListener() {
+        CancelButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 dispose();

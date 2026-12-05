@@ -3,10 +3,7 @@ import org.bson.types.ObjectId;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
 import java.util.ArrayList;
 
 public class PawPal {
@@ -70,6 +67,7 @@ public class PawPal {
                 if (answer == JOptionPane.YES_OPTION) {
                     if (dogCRUD.deleteDogById(id)) {
                         loadData();
+                        ExtraDetailsPanel.setVisible(false);
                     } else {
                         JOptionPane.showMessageDialog(null, "Brisanje nije uspjelo!");
                     }
@@ -106,6 +104,27 @@ public class PawPal {
                 ObjectId id = (ObjectId) Kartoteka.getValueAt(red, 0);
                 Dog d = dogCRUD.getDogById(id);
                 if (d != null) prikaziDetalje(d);
+            }
+        });
+        udomiPsaButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int red = Kartoteka.getSelectedRow();
+                //Provjera da li je odabran red
+                if (red == -1) {
+                    JOptionPane.showMessageDialog(null, "Odaberite psa iz tabele!");
+                    return;
+                }
+
+                //Ucitavanje id-a odabranog redka
+                ObjectId id = (ObjectId) Kartoteka.getValueAt(red, 0);
+                Dog d = dogCRUD.getDogById(id);
+                //Udomljenje psa
+                d.setAdoptionStatus("Udomljen");
+                dogCRUD.updateDog(id,d);
+                //Ucitavanje podataka iz baze u tabelu
+                ExtraDetailsPanel.setVisible(false);
+                loadData();
             }
         });
     }
