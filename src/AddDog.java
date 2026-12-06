@@ -43,11 +43,9 @@ public class AddDog extends JFrame {
         String[] Breeds = {
                 "Mješanac",
                 "Njemački ovčar",
-                "Labrador retriver",
                 "Zlatni retriver",
                 "Beagle",
                 "Haski",
-                "Maltezer",
                 "Jazavčar",
                 "Francuski buldog"
         };
@@ -55,17 +53,15 @@ public class AddDog extends JFrame {
         for (String breed : Breeds) {
             BreedComboBox.addItem(breed);
         }
-
-
+        BreedComboBox.setSelectedIndex(0);
+        Picture.setIcon(new ImageIcon("Slike/mixed.png"));
 
         //Logika za odlučivanje dali je window za edit ili add
         if(id!=null){
             Dog dog=dogCRUD.getDogById(id);
             setTitle("Uredi psa");
             AddDogButton.setText("Uredi");
-
             StatusCombo.addItem("Udomljen");
-
             nameField.setText(dog.getName());
             AgeField.setText(String.valueOf(dog.getAge()));
             BreedComboBox.setSelectedItem(dog.getBreed());
@@ -100,6 +96,35 @@ public class AddDog extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 dispose();
+            }
+        });
+        BreedComboBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                switch (BreedComboBox.getSelectedItem().toString()) {
+                    case "Mješanac":
+                        Picture.setIcon(new ImageIcon("Slike/mixed.png"));
+                        break;
+                    case "Njemački ovčar":
+                        Picture.setIcon(new ImageIcon("Slike/german_shepherd.png"));
+                        break;
+                    case "Zlatni retriver":
+                        Picture.setIcon(new ImageIcon("Slike/golden.png"));
+                        break;
+                    case "Beagle":
+                        Picture.setIcon(new ImageIcon("Slike/beagle.png"));
+                        break;
+                    case "Haski":
+                        Picture.setIcon(new ImageIcon("Slike/husky.png"));
+                        break;
+                    case "Jazavčar":
+                        Picture.setIcon(new ImageIcon("Slike/dachshund.png"));
+                        break;
+                    case "Francuski buldog":
+                        Picture.setIcon(new ImageIcon("Slike/french_bulldog.png"));
+                        break;
+
+                }
             }
         });
     }
@@ -173,4 +198,6 @@ public class AddDog extends JFrame {
         //Zatvaranje windowa
         dispose();
     }
+
+
 }

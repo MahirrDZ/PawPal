@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="PawPal">
-  <grid id="27dc6" binding="MainPanel" layout-manager="GridLayoutManager" row-count="5" column-count="8" same-size-horizontally="false" same-size-vertically="false" hgap="10" vgap="0">
-    <margin top="0" left="0" bottom="0" right="0"/>
+  <grid id="27dc6" binding="MainPanel" layout-manager="GridLayoutManager" row-count="5" column-count="7" same-size-horizontally="false" same-size-vertically="false" hgap="10" vgap="0">
+    <margin top="10" left="15" bottom="0" right="15"/>
     <constraints>
       <xy x="20" y="20" width="577" height="400"/>
     </constraints>
     <properties>
-      <preferredSize width="500" height="520"/>
+      <preferredSize width="650" height="680"/>
     </properties>
     <border type="none" title=""/>
     <children>
@@ -27,7 +27,9 @@
             <preferred-size width="200" height="200"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <visible value="true"/>
+        </properties>
         <border type="none"/>
         <children>
           <component id="bd92d" class="javax.swing.JTable" binding="Kartoteka">
@@ -51,95 +53,122 @@
           <text value="Broj pasa u skloništu:"/>
         </properties>
       </component>
-      <grid id="771b7" binding="ExtraDetailsPanel" layout-manager="GridLayoutManager" row-count="5" column-count="3" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
-        <margin top="0" left="0" bottom="20" right="0"/>
+      <grid id="771b7" binding="ExtraDetailsPanel" layout-manager="GridLayoutManager" row-count="6" column-count="4" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+        <margin top="0" left="0" bottom="15" right="0"/>
         <constraints>
           <grid row="3" column="1" row-span="1" col-span="6" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties>
-          <visible value="false"/>
+          <visible value="true"/>
         </properties>
         <border type="none"/>
         <children>
           <component id="a8095" class="javax.swing.JLabel" binding="NameLabel">
             <constraints>
-              <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
+              <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
                 <preferred-size width="38" height="21"/>
               </grid>
             </constraints>
             <properties>
+              <font size="14"/>
               <text value="Naziv:"/>
             </properties>
           </component>
           <component id="99252" class="javax.swing.JLabel" binding="AgeLabel">
             <constraints>
-              <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+              <grid row="1" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font size="14"/>
               <text value="Dob:"/>
             </properties>
           </component>
           <component id="2991f" class="javax.swing.JLabel" binding="WeightLabel">
             <constraints>
-              <grid row="1" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+              <grid row="1" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font size="14"/>
               <text value="Težina:"/>
             </properties>
           </component>
           <component id="adfce" class="javax.swing.JLabel" binding="GenderLabel">
             <constraints>
-              <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
-            </constraints>
-            <properties>
-              <text value="Spol:"/>
-            </properties>
-          </component>
-          <component id="1dbc9" class="javax.swing.JLabel" binding="BreedLabel">
-            <constraints>
-              <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
-            </constraints>
-            <properties>
-              <text value="Pasmina:"/>
-            </properties>
-          </component>
-          <component id="f6f33" class="javax.swing.JLabel" binding="SizeLabel">
-            <constraints>
               <grid row="2" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
-              <text value="Veličina"/>
+              <font size="14"/>
+              <text value="Spol:"/>
             </properties>
           </component>
           <component id="c45b1" class="javax.swing.JLabel" binding="StatusLabel">
             <constraints>
-              <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+              <grid row="3" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font size="14"/>
               <text value="Stanje:"/>
             </properties>
           </component>
           <component id="82594" class="javax.swing.JLabel" binding="ArrivalDateLabel">
             <constraints>
-              <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+              <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font size="14"/>
               <text value="Datum dolaska:"/>
+            </properties>
+          </component>
+          <component id="f6f33" class="javax.swing.JLabel" binding="SizeLabel">
+            <constraints>
+              <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <font size="14"/>
+              <text value="Veličina"/>
+            </properties>
+          </component>
+          <component id="1dbc9" class="javax.swing.JLabel" binding="BreedLabel">
+            <constraints>
+              <grid row="2" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <font size="14"/>
+              <text value="Pasmina:"/>
+            </properties>
+          </component>
+          <component id="900ec" class="javax.swing.JLabel" binding="Picture">
+            <constraints>
+              <grid row="1" column="0" row-span="3" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <text value=""/>
+            </properties>
+          </component>
+          <component id="5e3e5" class="javax.swing.JLabel">
+            <constraints>
+              <grid row="4" column="0" row-span="1" col-span="4" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <font size="16"/>
+              <text value="Dodatne informacije:"/>
             </properties>
           </component>
           <component id="d125b" class="javax.swing.JLabel" binding="NotesLabel">
             <constraints>
-              <grid row="4" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+              <grid row="5" column="0" row-span="1" col-span="4" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font size="14"/>
               <text value="Bilješke:"/>
             </properties>
           </component>
           <component id="c26ea" class="javax.swing.JLabel">
             <constraints>
-              <grid row="0" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+              <grid row="0" column="0" row-span="1" col-span="4" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font size="16"/>
               <text value="Detalji psa:"/>
             </properties>
           </component>
@@ -151,7 +180,7 @@
         </constraints>
         <properties>
           <foreground color="-15293622"/>
-          <text value="Upiši psa"/>
+          <text value="+ Upiši psa"/>
         </properties>
       </component>
       <component id="a531f" class="javax.swing.JButton" binding="DeleteDogButton">
@@ -160,7 +189,7 @@
         </constraints>
         <properties>
           <foreground color="-1764338"/>
-          <text value="Obriši psa"/>
+          <text value="- Obriši psa"/>
         </properties>
       </component>
       <component id="85602" class="javax.swing.JButton" binding="UpdateDogButton">

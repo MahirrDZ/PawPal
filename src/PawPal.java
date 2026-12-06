@@ -27,12 +27,21 @@ public class PawPal {
     private JLabel ArrivalDateLabel;
     private JPanel ExtraDetailsPanel;
     private JButton exportButton;
+    private JLabel Picture;
     DogCRUD dogCRUD = new DogCRUD(); //Pravljenje DogCRUD objekta
 
     //Konstruktor
     public PawPal() {
         //Ucitavanje podataka iz baze u tabelu
         loadData();
+
+        //Postavljanje prvog redka na odabran radi prikazivanja dodatnih informacija na startu programa
+        if (Kartoteka.getRowCount() > 0) {
+            Kartoteka.setRowSelectionInterval(0, 0);
+            ObjectId id = (ObjectId) Kartoteka.getValueAt(0, 0);
+            Dog d = dogCRUD.getDogById(id);
+            if (d != null) ShowDetails(d);
+        }
 
         //Listeneri
 
@@ -187,6 +196,40 @@ public class PawPal {
         NameLabel.setText("Ime: " + dog.getName());
         AgeLabel.setText("Dob: " + dog.getAge() + " god.");
         BreedLabel.setText("Pasmina: " + dog.getBreed());
+
+        switch (dog.getBreed()) {
+            case "Mješanac":
+                ImageIcon icon = new ImageIcon("Slike/mixed.png");
+                Picture.setIcon(resizeIcon(icon, 100, 100));
+                break;
+            case "Njemački ovčar":
+                icon = new ImageIcon("Slike/german_shepherd.png");
+                Picture.setIcon(resizeIcon(icon, 100, 100));
+                break;
+            case "Zlatni retriver":
+                icon = new ImageIcon("Slike/golden.png");
+                Picture.setIcon(resizeIcon(icon, 100, 100));
+                break;
+            case "Beagle":
+                icon = new ImageIcon("Slike/beagle.png");
+                Picture.setIcon(resizeIcon(icon, 100, 100));
+                break;
+            case "Haski":
+                icon = new ImageIcon("Slike/husky.png");
+                Picture.setIcon(resizeIcon(icon, 100, 100));
+                break;
+            case "Jazavčar":
+                icon = new ImageIcon("Slike/dachshund.png");
+                Picture.setIcon(resizeIcon(icon, 100, 100));
+                break;
+            case "Francuski buldog":
+                icon = new ImageIcon("Slike/french_bulldog.png");
+                Picture.setIcon(resizeIcon(icon, 100, 100));
+                break;
+
+        }
+
+
         GenderLabel.setText("Spol: " + dog.getGender());
         WeightLabel.setText("Težina: " + dog.getWeight() + " kg");
         SizeLabel.setText("Veličina: " + dog.getSize());
@@ -199,7 +242,10 @@ public class PawPal {
 
         if (status.equals("Dostupan")) {
             StatusLabel.setForeground(new Color(22, 163, 74));
-        } else {
+        }else if (status.equals("Na liječenju")) {
+            StatusLabel.setForeground(new Color(37, 99, 235));
+        }
+        else {
             StatusLabel.setForeground(new Color(217, 119, 6));
         }
 
@@ -258,4 +304,11 @@ public class PawPal {
         }
     }
 
+    public ImageIcon resizeIcon(ImageIcon icon, int width, int height) {
+        Image image = icon.getImage().getScaledInstance(
+                width, height, Image.SCALE_SMOOTH
+        );
+
+        return new ImageIcon(image);
+    }
 }
