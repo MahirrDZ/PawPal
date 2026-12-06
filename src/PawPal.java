@@ -2,6 +2,7 @@ import org.bson.types.ObjectId;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.FileWriter;
@@ -28,10 +29,12 @@ public class PawPal {
     private JPanel ExtraDetailsPanel;
     private JButton exportButton;
     private JLabel Picture;
+    private JTextField SearchField;
     DogCRUD dogCRUD = new DogCRUD(); //Pravljenje DogCRUD objekta
 
     //Konstruktor
     public PawPal() {
+
         //Ucitavanje podataka iz baze u tabelu
         loadData();
 
@@ -143,6 +146,15 @@ public class PawPal {
             @Override
             public void actionPerformed(ActionEvent e) {
                 toTXTFile( dogCRUD.getAllDogsAsList());
+            }
+        });
+        SearchField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyReleased(KeyEvent e) {
+                super.keyReleased(e);
+                TableRowSorter<?> sorter =
+                        (TableRowSorter<?>) Kartoteka.getRowSorter();
+                sorter.setRowFilter(RowFilter.regexFilter("(?i)"+SearchField.getText(),1));
             }
         });
     }

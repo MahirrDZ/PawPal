@@ -65,6 +65,7 @@ public class AddDog extends JFrame {
             nameField.setText(dog.getName());
             AgeField.setText(String.valueOf(dog.getAge()));
             BreedComboBox.setSelectedItem(dog.getBreed());
+            setPicture(BreedComboBox.getSelectedItem().toString());
             WeightField.setText(String.valueOf(dog.getWeight()));
             ArrivalDateField.setText(String.valueOf(dog.getArrivalDate()));
             NotesField.setText(dog.getNotes());
@@ -101,30 +102,7 @@ public class AddDog extends JFrame {
         BreedComboBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                switch (BreedComboBox.getSelectedItem().toString()) {
-                    case "Mješanac":
-                        Picture.setIcon(new ImageIcon("Slike/mixed.png"));
-                        break;
-                    case "Njemački ovčar":
-                        Picture.setIcon(new ImageIcon("Slike/german_shepherd.png"));
-                        break;
-                    case "Zlatni retriver":
-                        Picture.setIcon(new ImageIcon("Slike/golden.png"));
-                        break;
-                    case "Beagle":
-                        Picture.setIcon(new ImageIcon("Slike/beagle.png"));
-                        break;
-                    case "Haski":
-                        Picture.setIcon(new ImageIcon("Slike/husky.png"));
-                        break;
-                    case "Jazavčar":
-                        Picture.setIcon(new ImageIcon("Slike/dachshund.png"));
-                        break;
-                    case "Francuski buldog":
-                        Picture.setIcon(new ImageIcon("Slike/french_bulldog.png"));
-                        break;
-
-                }
+                setPicture(BreedComboBox.getSelectedItem().toString());
             }
         });
     }
@@ -197,6 +175,33 @@ public class AddDog extends JFrame {
 
         //Zatvaranje windowa
         dispose();
+    }
+
+    public void setPicture(String breed){
+        switch (breed) {
+            case "Mješanac":
+                Picture.setIcon(new ImageIcon("Slike/mixed.png"));
+                break;
+            case "Njemački ovčar":
+                Picture.setIcon(new ImageIcon("Slike/german_shepherd.png"));
+                break;
+            case "Zlatni retriver":
+                Picture.setIcon(new ImageIcon("Slike/golden.png"));
+                break;
+            case "Beagle":
+                Picture.setIcon(new ImageIcon("Slike/beagle.png"));
+                break;
+            case "Haski":
+                Picture.setIcon(new ImageIcon("Slike/husky.png"));
+                break;
+            case "Jazavčar":
+                Picture.setIcon(new ImageIcon("Slike/dachshund.png"));
+                break;
+            case "Francuski buldog":
+                Picture.setIcon(new ImageIcon("Slike/french_bulldog.png"));
+                break;
+
+        }
     }
 
 
