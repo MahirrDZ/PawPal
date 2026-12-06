@@ -44,7 +44,7 @@ public class DogCRUD {
 
         collection.insertOne(d.toDocument());
         String message="Dodan pas sa id-em"+d.getId()+" Ime: "+d.getName()+" ";
-        addLog("add",message);
+        addLog(message);
     }
 
     //Read
@@ -68,14 +68,14 @@ public class DogCRUD {
     public void updateDog(ObjectId id,Dog d) {
         collection.replaceOne(Filters.eq("_id",id), d.toDocument());
         String message="Uredjen pas sa id-em"+id+" ";
-        addLog("edit",message);
+        addLog(message);
     }
 
     //Delete
     public boolean deleteDogById(String id) {
         ObjectId objectId=new ObjectId(id);
         String message="Obrisan pas sa id-em"+id+" ";
-        addLog("delete",message);
+        addLog(message);
         return collection.deleteOne(Filters.eq("_id", objectId))
                 .getDeletedCount() > 0;
 
@@ -84,16 +84,10 @@ public class DogCRUD {
 
     //Logovi
 
-    public void addLog(String action, String message){
+    public void addLog(String message){
 
         try{FileWriter fw=new FileWriter("log.txt", true);
-            if(action.equals("add")){
-                fw.write(message+" Vrijeme:"+ LocalDateTime.now()+"\n");
-            }else if(action.equals("delete")){
-                fw.write(message+" Vrijeme:"+LocalDateTime.now()+"\n");
-            }else if(action.equals("edit")){
-                fw.write(message+" Vrijeme:"+LocalDateTime.now()+"\n");
-            }
+            fw.write(message+" Vrijeme:"+LocalDateTime.now()+"\n");
             fw.close();
         }catch (Exception e){
             System.out.println("Greska prilikom pisanja u log!");

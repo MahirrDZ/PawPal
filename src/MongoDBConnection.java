@@ -2,15 +2,14 @@
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
-import org.bson.Document;
+
 
 public class MongoDBConnection {
     //Konstante za povezivanje sa MongoDB
-    private static final String CONNECTION_STRING = System.getenv("MONGO_CONNECTION");
     private static MongoClient mongoClient= null;
 
     //Naziv baze podataka
-    private static String database = "PawPal";
+    private static final String database = "PawPal";
 
     //Metoda za povezivanje sa bazom podataka
     public static MongoDatabase getDatabase() {
@@ -21,7 +20,8 @@ public class MongoDBConnection {
     }
 
 
-    //Provjera konekcije(korištena samo za testiranje)
+    /* Provjera konekcije(korištena samo za testiranje) potrebno dodati import za dokument
+    private static final String CONNECTION_STRING = System.getenv("MONGO_CONNECTION");
     public static MongoDatabase connectTest() {
         try {
             mongoClient = MongoClients.create(CONNECTION_STRING);
@@ -46,4 +46,6 @@ public class MongoDBConnection {
             System.out.println("MongoDB konekcija zatvorena.");
         }
     }
+
+     */
 }

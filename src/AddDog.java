@@ -17,12 +17,12 @@ public class AddDog extends JFrame {
     private JTextField WeightField;
     private JTextField ArrivalDateField;
     private JTextField NotesField;
-    private JComboBox BreedComboBox;
+    private JComboBox<String> BreedComboBox;
     private JLabel Picture;
 
-    private DogCRUD dogCRUD; //Dodatna varijabla za DogCRUD
-    private PawPal pawPal; //Dodatna varijabla za PawPal
-    private ObjectId id; //Dodatna varijabla za ObjectId
+    private final DogCRUD dogCRUD; //Dodatna varijabla za DogCRUD
+    private final PawPal pawPal; //Dodatna varijabla za PawPal
+    private final ObjectId id; //Dodatna varijabla za ObjectId
 
     //Konstruktor
     public AddDog(DogCRUD dogCRUD, PawPal pawPal, ObjectId id) {
@@ -131,9 +131,9 @@ public class AddDog extends JFrame {
 
     //Metoda za dodavanje/edit psa
     public void dodaj() {
-        int age = 0;
-        LocalDate date= null;
-        double weight = 0;
+        int age;
+        LocalDate date;
+        double weight;
         String name = nameField.getText();
         String breed = BreedComboBox.getSelectedItem().toString();
 

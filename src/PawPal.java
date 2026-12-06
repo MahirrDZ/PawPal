@@ -196,10 +196,10 @@ public class PawPal {
         NameLabel.setText("Ime: " + dog.getName());
         AgeLabel.setText("Dob: " + dog.getAge() + " god.");
         BreedLabel.setText("Pasmina: " + dog.getBreed());
-
+        ImageIcon icon ;
         switch (dog.getBreed()) {
             case "Mješanac":
-                ImageIcon icon = new ImageIcon("Slike/mixed.png");
+                icon = new ImageIcon("Slike/mixed.png");
                 Picture.setIcon(resizeIcon(icon, 100, 100));
                 break;
             case "Njemački ovčar":
