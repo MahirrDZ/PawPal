@@ -18,6 +18,17 @@ Za pokretanje aplikacije potrebno je:
 
 Podaci se čuvaju u bazi `PawPal`, unutar kolekcije `Psi`.
 
+## Struktura projekta
+
+- **Main.java** – pokretanje aplikacije i otvaranje glavnog prozora.
+- **MongoDBConnection.java** – uspostavljanje konekcije sa MongoDB bazom podataka.
+- **Dog.java** – klasa koja predstavlja psa, njegove atribute i pretvaranje objekta u MongoDB dokument.
+- **DogCRUD.java** – CRUD operacije nad bazom i zapisivanje aktivnosti u log datoteku.
+- **PawPal.java** – glavni grafički interfejs, prikaz pasa, pretraga, udomljavanje, statistika i generisanje izvještaja.
+- **AddDog.java** – dodavanje i uređivanje pasa uz validaciju unesenih podataka.
+- **PawPal.form i AddDog.form** – izgled i raspored elemenata grafičkog interfejsa.
+- **Slike/** – direktorij koji sadrži slike različitih pasmina pasa.
+
 ## Mogućnosti aplikacije
 
 - Dodavanje novih pasa uz validaciju unesenih podataka.
